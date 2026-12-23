@@ -1,16 +1,16 @@
 /**
- * Cloudflare Pages Function: POST /api/enquiry
+ * Cloudflare Worker Entrypoint — BIDHAN ENTERPRISE
  * -------------------------------------------------------------------------
- * Server-side enquiry handler for BIDHAN ENTERPRISE.
- * Keeps all API secrets strictly inside Cloudflare Pages environment variables.
+ * Serves static assets from `./public` (handled directly at the edge for
+ * matching static files) and processes `POST /api/enquiry` server-side.
  *
- * Required Cloudflare Pages Environment Variables:
+ * Required Cloudflare Worker Secrets / Variables (Settings -> Variables and Secrets):
  *   - RESEND_API_KEY       (secret): API key from https://resend.com (or adapt for your mail provider)
  *   - ENQUIRY_TO_EMAIL     (var):    Verified destination email for BIDHAN ENTERPRISE
  *   - ENQUIRY_FROM_EMAIL   (var):    Verified sender address (e.g., enquiries@yourdomain.com)
  *
- * Optional Anti-Spam Environment Variable:
- *   - TURNSTILE_SECRET_KEY (secret): Cloudflare Turnstile secret key if Turnstile widget is enabled
+ * Optional Anti-Spam Secret:
+ *   - TURNSTILE_SECRET_KEY (secret): Cloudflare Turnstile secret key if enabled
  */
 
 function sanitizeText(value, maxLength) {
@@ -40,10 +40,7 @@ function jsonResponse(body, status = 200) {
   });
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
-  // Reject oversized payloads
+async function handleEnquiryPost(request, env) {
   const contentLength = Number(request.headers.get("content-length") || "0");
   if (contentLength > 16384) {
     return jsonResponse({ error: "Request payload too large." }, 413);
@@ -61,7 +58,6 @@ export async function onRequestPost(context) {
     return jsonResponse({ message: "Enquiry received." }, 200);
   }
 
-  // Sanitize & validate fields server-side
   const fullName = sanitizeText(body.fullName, 120);
   const phone = sanitizeText(body.phone, 32);
   const email = sanitizeText(body.email, 160);
@@ -121,7 +117,6 @@ export async function onRequestPost(context) {
     }
   }
 
-  // Ensure server-side email delivery environment variables are configured
   if (!env.RESEND_API_KEY || !env.ENQUIRY_TO_EMAIL || !env.ENQUIRY_FROM_EMAIL) {
     return jsonResponse(
       {
@@ -175,3 +170,19 @@ export async function onRequestPost(context) {
       "Thank you. Your enquiry has been sent to BIDHAN ENTERPRISE. Our team will follow up shortly."
   });
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/enquiry") {
+      if (request.method === "POST") {
+        return handleEnquiryPost(request, env);
+      }
+      return jsonResponse({ error: "Method not allowed." }, 405);
+    }
+
+    // Fall back to static assets binding for any non-API request
+    return env.ASSETS.fetch(request);
+  }
+};

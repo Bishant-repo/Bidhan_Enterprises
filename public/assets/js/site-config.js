@@ -52,9 +52,9 @@ window.BIDHAN_CONFIG = Object.freeze({
 
   enquiryForm: {
     /**
-     * Set `enabled: true` after configuring Cloudflare Pages Functions
-     * (`functions/api/enquiry.js`) and setting environment variables
-     * (e.g., RESEND_API_KEY / ENQUIRY_TO_EMAIL / TURNSTILE_SECRET_KEY).
+     * Set `enabled: true` after configuring Cloudflare Worker runtime
+     * variables/secrets (`src/worker.js`) in the Cloudflare dashboard
+     * (RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL, and optional TURNSTILE_SECRET_KEY).
      *
      * When `enabled` is false, the contact form performs full client-side
      * validation and honestly informs visitors that email backend delivery is

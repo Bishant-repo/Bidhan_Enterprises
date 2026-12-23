@@ -550,7 +550,7 @@
         const desc = document.createElement("p");
         desc.style.margin = "8px 0 0";
         desc.textContent =
-          "Your enquiry details have been validated, but no email was sent automatically. To reach BIDHAN ENTERPRISE right away, send your prepared enquiry via WhatsApp or copy the summary below. Site administrators can enable direct form submissions via functions/api/enquiry.js (see README.md).";
+          "Your enquiry details have been validated, but no email was sent automatically. To reach BIDHAN ENTERPRISE right away, send your prepared enquiry via WhatsApp or copy the summary below. Site administrators can enable direct form submissions via src/worker.js (see README.md).";
 
         const actions = document.createElement("div");
         actions.className = "form-status__actions";

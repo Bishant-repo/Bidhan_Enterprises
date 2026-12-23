@@ -256,7 +256,7 @@
               <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
               <p class="form-note">
-                Backend form delivery is supported via Cloudflare Pages Functions (<code>functions/api/enquiry.js</code>) with server-side validation and environment-variable credentials. When unconfigured on a static preview, the form prepares your enquiry for direct WhatsApp submission without pretending an email was sent.
+                Backend form delivery is supported via Cloudflare Workers (<code>src/worker.js</code>) with server-side validation and environment-variable credentials. When unconfigured on a static deployment, the form prepares your enquiry for direct WhatsApp submission without pretending an email was sent.
               </p>
             </form>
           </div>
