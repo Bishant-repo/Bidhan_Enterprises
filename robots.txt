@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the domain below to your live production domain before launch
+Sitemap: https://bidhanenterprise.example.com/sitemap.xml
